@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
+  <title>VanBerto e a Missão Internet Segura</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3/dist/phaser.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- MODAL INICIAL -->
+  <div id="startOverlay" class="overlay">
+    <div class="card">
+      <h1>🤖 VanBerto e a Missão Internet Segura</h1>
+      <p class="sub"><strong>Professora:</strong> Vanda Várzea</p>
+      <p class="desc">
+        Ajuda o VanBerto a tornar a Internet mais segura!<br>
+        Apanha ícones de segurança, evita malware e abre a porta respondendo corretamente.
+      </p>
+
+      <div class="row">
+        <button id="btnStart" class="btn primary">▶ Começar</button>
+        <button id="btnHow" class="btn">❓ Como jogar</button>
+        <button id="btnMute" class="btn">🔊 Som: ON</button>
+      </div>
+
+      <p class="tiny">
+        PC: ← → para andar e ↑/Espaço para saltar.<br>
+        Tablet/telemóvel: mantém o dedo no lado esquerdo/direito para andar e faz um toque rápido para saltar.
+      </p>
+    </div>
+  </div>
+
+  <!-- MODAL COMO JOGAR -->
+  <div id="howOverlay" class="overlay hidden">
+    <div class="card">
+      <h2>Como jogar</h2>
+      <ul class="list">
+        <li>Apanha os ícones: 🛡️ 🔒 👁️ 💡 ❤️</li>
+        <li>🛡️ dá “super modo” (ficar maior e protegido por alguns segundos)</li>
+        <li>❤️ dá +1 vida (até ao máximo)</li>
+        <li>Evita o malware 🦠 (se tocar, perdes uma vida)</li>
+        <li>Chega à porta 🚪 e responde à pergunta para passar</li>
+      </ul>
+      <button id="btnCloseHow" class="btn primary">OK</button>
+    </div>
+  </div>
+
+  <!-- MODAL PERGUNTA -->
+  <div id="quizOverlay" class="overlay hidden">
+    <div class="card">
+      <h2>Pergunta</h2>
+      <p id="quizQuestion" class="q"></p>
+      <div id="quizAnswers" class="answers"></div>
+      <p id="quizFeedback" class="feedback"></p>
+      <button id="btnCloseQuiz" class="btn hidden">Continuar</button>
+    </div>
+  </div>
+
+
+<!-- CONTROLOS DO PROFESSOR -->
+<div id="teacherControls" style="position:fixed; top:12px; right:12px; z-index:1000; display:flex; gap:10px;">
+  <button id="btnPause" class="btn">⏸ Pausa</button>
+  <button id="btnRestartLevel" class="btn">🔄 Nível</button>
+</div>
+
+<!-- MODAL HISTÓRIA (entre níveis) -->
+<div id="historyOverlay" class="overlay hidden">
+  <div class="card">
+    <h2>💡 Sabias que…?</h2>
+    <p class="sub"><strong>História da Internet</strong></p>
+    <p id="historyText" class="desc"></p>
+    <div class="row">
+      <button id="btnHistory" class="btn primary">Continuar</button>
+    </div>
+  </div>
+</div>
+
+  <div id="game"></div>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
